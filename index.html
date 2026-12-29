@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือไลฟ์มีมนตร์ พ.ศ. 2570 / 2027 | MEEMON Live Playbook</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Noto Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Thai"', 'sans-serif'],
+                        display: ['"Prompt"', '"Noto Sans Thai"', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: '#FAF7F2',
+                        cream: '#F3ECE0',
+                        sand: '#E8DCC8',
+                        choc: '#2B1B12',
+                        chocLight: '#4A3325',
+                        gold: '#C5A059',
+                        goldLight: '#DEC080',
+                        goldDark: '#9A7836',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #2B1B12;
+        }
+        .luxury-gradient {
+            background: linear-gradient(135deg, #2B1B12 0%, #3E271A 55%, #1F130C 100%);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #C5A059 0%, #E6C989 50%, #A8833D 100%);
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #C5A059 0%, #A8833D 100%);
+            color: #FAF7F2;
+            box-shadow: 0 4px 12px rgba(197, 160, 89, 0.35);
+        }
+        /* Hide scrollbar for horizontal nav on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .color-dot {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            border: 1px solid rgba(43, 27, 18, 0.2);
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Header / Hero Banner -->
+    <header class="luxury-gradient text-ivory border-b-4 border-gold shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <!-- Minimalist SVG Gold Eye Emblem -->
+                    <div class="w-11 h-11 rounded-full gold-gradient flex items-center justify-center shadow-md shrink-0">
+                        <svg class="w-6 h-6 text-choc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                            <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="font-display text-lg sm:text-2xl font-bold tracking-wide text-goldLight leading-tight">
+                            คู่มือไลฟ์มีมนตร์ พ.ศ. 2570 / 2027
+                        </h1>
+                        <p class="text-xs sm:text-sm text-sand/90">
+                            MEEMON Live Playbook • @meemon462 • บึงกาฬ
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 self-start sm:self-center">
+                    <span class="px-3 py-1.5 rounded-full bg-gold/20 border border-gold/40 text-goldLight text-xs font-medium">
+                        “เฮงเฮง ปังปัง สตางค์ล้นกระเป๋า”
+                    </span>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="mt-4 flex gap-2 overflow-x-auto no-scrollbar pb-1" id="mainTabs">
+                <button data-tab="overview" class="tab-btn tab-active whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition-all">
+                    ภาพรวมแบรนด์
+                </button>
+                <button data-tab="colors" class="tab-btn bg-chocLight/60 hover:bg-chocLight text-ivory whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition-all">
+                    สีมงคล 2570
+                </button>
+                <button data-tab="kaebon" class="tab-btn bg-chocLight/60 hover:bg-chocLight text-ivory whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition-all">
+                    รุ่นแก้บน (23 ชุดสี)
+                </button>
+                <button data-tab="catalog" class="tab-btn bg-chocLight/60 hover:bg-chocLight text-ivory whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition-all">
+                    แคตตาล็อกกระเป๋า
+                </button>
+                <button data-tab="amulets" class="tab-btn bg-chocLight/60 hover:bg-chocLight text-ivory whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition-all">
+                    ของเสริมมงคล
+                </button>
+                <button data-tab="ritual" class="tab-btn bg-chocLight/60 hover:bg-chocLight text-ivory whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition-all">
+                    พิธีเปิดใช้ & เลข 1–9
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- TAB 1: OVERVIEW -->
+        <section id="tab-overview" class="tab-panel space-y-6">
+            <!-- Core Concept Card -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-sand relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-40 h-40 bg-gold/10 rounded-bl-full pointer-events-none"></div>
+                <span class="inline-block px-3 py-1 rounded-full bg-cream text-goldDark text-xs font-semibold mb-3">
+                    CORE PHILOSOPHY • หัวใจของแบรนด์
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-choc mb-3">
+                    “กระเป๋าสตางค์คือบ้านของเงิน”
+                </h2>
+                <p class="text-chocLight text-sm sm:text-base leading-relaxed max-w-3xl mb-6">
+                    แบรนด์ <strong class="text-choc">มีมนตร์ (MEEMON)</strong> ออกแบบกระเป๋าและเครื่องมงคลภายใต้แนวคิดการดูแลทรัพย์ให้มีที่อยู่ที่เป็นระเบียบ สง่างาม และเสริมพลังใจด้วยศาสตร์สีมงคลประจำวันเกิดและเลขมงคล เพื่อเปิดรับโอกาสดี ๆ ในชีวิต
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-ivory rounded-xl p-5 border border-sand">
+                        <h3 class="font-display font-semibold text-goldDark text-lg mb-2">👁️ ดวงตาของมีมนตร์</h3>
+                        <p class="text-sm text-chocLight leading-relaxed">
+                            สัญลักษณ์ประจำแบรนด์ที่เปรียบเสมือนการ <strong class="text-choc">เปิดทางให้เห็นโอกาส ปกป้องทรัพย์ และขจัดอุปสรรค</strong> ทั้งยังเปรียบเป็นเสาอากาศช่วยแปลงทรัพย์จากเมืองบาดาลสู่เมืองมนุษย์ ตามเรื่องเล่าแห่งองค์ปู่ศรีสุทโธและองค์ย่าศรีปทุมมา โดยมีสิ่งตอบแทนคือ <strong class="text-choc">ทาน ศีล ภาวนา</strong>
+                        </p>
+                    </div>
+                    <div class="bg-ivory rounded-xl p-5 border border-sand">
+                        <h3 class="font-display font-semibold text-goldDark text-lg mb-2">✨ จุดยืนการไลฟ์ประจำปี 2570</h3>
+                        <ul class="text-sm text-chocLight space-y-1.5 list-disc list-inside">
+                            <li>เน้นให้ข้อมูลจริง ตรงปก ทั้งสี อะไหล่ และสัมผัสหนัง</li>
+                            <li>จับคู่สีมงคลประจำวันเกิดให้ลูกค้าเลือกใช้ได้มั่นใจ</li>
+                            <li>ปิดท้ายการไลฟ์ด้วยคำอวยพรเอกลักษณ์: <strong class="text-choc">“เฮงเฮง ปังปัง สตางค์ล้นกระเป๋า”</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Team Roles -->
+            <div>
+                <h3 class="font-display text-xl font-bold text-choc mb-4 flex items-center gap-2">
+                    <span class="w-2 h-6 rounded-full gold-gradient inline-block"></span>
+                    ทีมไลฟ์มีมนตร์ (บทบาทหน้าที่)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm hover:shadow-md transition">
+                        <div class="w-10 h-10 rounded-full bg-choc text-goldLight font-display font-bold flex items-center justify-center mb-3">เน</div>
+                        <h4 class="font-display font-bold text-choc text-lg">เน</h4>
+                        <p class="text-sm text-chocLight mt-1">คุมเวลาการไลฟ์ ปักตะกร้าสินค้า สรุปสี และปิดการขาย</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm hover:shadow-md transition">
+                        <div class="w-10 h-10 rounded-full bg-choc text-goldLight font-display font-bold flex items-center justify-center mb-3">ไท</div>
+                        <h4 class="font-display font-bold text-choc text-lg">ไทไทย</h4>
+                        <p class="text-sm text-chocLight mt-1">เล่าที่มาของรุ่น ศาสตร์มงคล สีประจำวัน และวิธีขอพร</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm hover:shadow-md transition">
+                        <div class="w-10 h-10 rounded-full bg-choc text-goldLight font-display font-bold flex items-center justify-center mb-3">โฟน</div>
+                        <h4 class="font-display font-bold text-choc text-lg">โฟน</h4>
+                        <p class="text-sm text-chocLight mt-1">สาธิตช่องใส่ของและการสะพาย แมตช์ชุด อธิบายสัมผัสหนัง</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm hover:shadow-md transition">
+                        <div class="w-10 h-10 rounded-full bg-choc text-goldLight font-display font-bold flex items-center justify-center mb-3">พ</div>
+                        <h4 class="font-display font-bold text-choc text-lg">พิว / พิน</h4>
+                        <p class="text-sm text-chocLight mt-1">ช่วยดูแลตะกร้าสินค้าและตอบคอมเมนต์ลูกค้าเมื่อร่วมไลฟ์</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: COLORS 2570 -->
+        <section id="tab-colors" class="tab-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-sand">
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-choc mb-1">
+                    สีมงคลประจำวันเกิด พ.ศ. 2570 / 2027
+                </h2>
+                <p class="text-sm text-chocLight mb-5">แตะเลือกวันเกิดเพื่อดูเลขประจำวันและสีมงคลทั้ง 3 ด้านทันทีระหว่างไลฟ์</p>
+
+                <!-- 8 Day Picker Buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 mb-6" id="dayButtons">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Day Details Display -->
+                <div id="dayDetailCard" class="bg-ivory rounded-2xl p-5 sm:p-6 border border-sand">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: KAEBON COLLECTION -->
+        <section id="tab-kaebon" class="tab-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-sand">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+                    <div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-choc">คอลเลกชันรุ่นแก้บน</h2>
+                        <p class="text-sm text-chocLight mt-0.5">
+                            ใบสั้น: ฝาพับทรงสั้น หมุดคู่แทนพระจันทร์และพระอาทิตย์ • ใบกลาง 13 ชุดสี • ใบยาว 10 ชุดสี
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterKaebon('all')" class="kaebon-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-choc text-goldLight transition">ทั้งหมด (23)</button>
+                        <button onclick="filterKaebon('mid')" class="kaebon-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream text-choc hover:bg-sand transition">ใบกลาง (13)</button>
+                        <button onclick="filterKaebon('long')" class="kaebon-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream text-choc hover:bg-sand transition">ใบยาว (10)</button>
+                    </div>
+                </div>
+
+                <!-- Search input for Kaebon -->
+                <div class="mb-5">
+                    <input type="text" id="kaebonSearch" placeholder="ค้นหาคู่สี, เลขมงคล (เช่น 462, 168, 789) หรือความหมาย..." class="w-full px-4 py-2.5 rounded-xl border border-sand bg-ivory focus:outline-none focus:ring-2 focus:ring-gold text-sm">
+                </div>
+
+                <div id="kaebonGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: BAG CATALOG -->
+        <section id="tab-catalog" class="tab-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-sand">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+                    <div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-choc">แคตตาล็อกรุ่นกระเป๋าทั้งหมด</h2>
+                        <p class="text-sm text-chocLight mt-0.5">ค้นหาชื่อรุ่น ประเภทหนัง อะไหล่ หรือจุดเด่นได้ทันที</p>
+                    </div>
+                    <input type="text" id="catalogSearch" placeholder="ค้นหา เช่น ซิปแอล, ลายสาน, ทิเบต, PU..." class="w-full md:w-72 px-4 py-2.5 rounded-xl border border-sand bg-ivory focus:outline-none focus:ring-2 focus:ring-gold text-sm">
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-5" id="catalogFilters">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: AMULETS & PRICES -->
+        <section id="tab-amulets" class="tab-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-sand">
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-choc mb-1">ของเสริมมงคล & ราคาอ้างอิง</h2>
+                <p class="text-sm text-chocLight mb-5">ข้อมูลและราคาอ้างอิงจากคู่มือไลฟ์มีมนตร์ พ.ศ. 2570</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-ivory rounded-2xl p-5 border border-sand flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-gold/20 text-goldDark">การ์ดมงคล</span>
+                                <span class="text-sm font-bold text-choc">พกติดตัว</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-choc">การ์ดทองมีมนตร์</h3>
+                            <p class="text-sm text-chocLight mt-2">วิธีใช้: บอกชื่อ ปีเกิด และสิ่งที่ปรารถนา วางไว้ใต้หมอนหนึ่งคืน แล้วพกไว้ใกล้ตัว</p>
+                        </div>
+                    </div>
+                    <div class="bg-ivory rounded-2xl p-5 border border-sand flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-gold/20 text-goldDark">การ์ดมงคล</span>
+                                <span class="text-sm font-bold text-goldDark">199 บาท / ใบ</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-choc">การ์ดทองห้าเทพเปิดคลัง</h3>
+                            <p class="text-sm text-chocLight mt-2">การ์ดทองมงคลเสริมพลังการเปิดคลังทรัพย์และโชคลาภ พกใส่กระเป๋าสตางค์ได้สะดวก</p>
+                        </div>
+                    </div>
+                    <div class="bg-ivory rounded-2xl p-5 border border-sand flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-gold/20 text-goldDark">สติกเกอร์มงคล</span>
+                                <span class="text-sm font-bold text-goldDark">199 บาท / ชิ้น</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-choc">สติกเกอร์ยันต์เปิดคลังทรัพย์</h3>
+                            <p class="text-sm text-chocLight mt-2">สำหรับติดหลังโทรศัพท์หรืออุปกรณ์ที่เกี่ยวข้องกับการรับทรัพย์และทำงาน</p>
+                        </div>
+                    </div>
+                    <div class="bg-ivory rounded-2xl p-5 border border-sand flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-gold/20 text-goldDark">เครื่องประดับ</span>
+                                <span class="text-sm font-bold text-goldDark">4,999 บาท / เส้น</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-choc">กำไลโกเมน (Garnet)</h3>
+                            <p class="text-sm text-chocLight mt-2">หินโกเมนเสริมพลังความมั่งคั่ง ความกล้าหาญ และความรักมั่นคง</p>
+                        </div>
+                    </div>
+                    <div class="bg-ivory rounded-2xl p-5 border border-sand flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-gold/20 text-goldDark">แหวนหินมงคล</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-choc">แหวนลาพิสลาซูลี</h3>
+                            <p class="text-sm text-chocLight mt-2">หินสีน้ำเงินเจียระไน สง่างาม เสริมสมาธิ ปัญญา และความน่าเชื่อถือ</p>
+                        </div>
+                    </div>
+                    <div class="bg-ivory rounded-2xl p-5 border border-sand flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-gold/20 text-goldDark">แหวนหินมงคล</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-choc">แหวนอะเมทิสต์</h3>
+                            <p class="text-sm text-chocLight mt-2">หินสีม่วงเจียระไน เสริมเสน่ห์ ความสงบ และพลังบวก</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Amulets -->
+                <div class="mt-6 bg-cream rounded-2xl p-5 border border-sand">
+                    <h4 class="font-display font-bold text-choc mb-2">เครื่องมงคลอื่น ๆ ในเครือมีมนตร์</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-xl bg-white border border-sand text-sm font-medium text-chocLight">กำไลบ่วงนาคบาศ</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white border border-sand text-sm font-medium text-chocLight">ประคำทิเบตมีมนตร์</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white border border-sand text-sm font-medium text-chocLight">แผ่นทองพญานาค</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white border border-sand text-sm font-medium text-chocLight">แผ่นทองกำไลมงคลจีน</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 6: RITUAL & NUMBERS -->
+        <section id="tab-ritual" class="tab-panel hidden space-y-6">
+            <!-- 4 Steps Ritual -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-sand">
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-choc mb-4">
+                    พิธีเปิดใช้กระเป๋ามีมนตร์ (4 ขั้นตอน)
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-ivory rounded-2xl p-5 border border-sand">
+                        <div class="w-8 h-8 rounded-full gold-gradient text-choc font-display font-bold flex items-center justify-center mb-3">1</div>
+                        <h3 class="font-display font-bold text-choc mb-1">เลือกวันข้างขึ้น</h3>
+                        <p class="text-sm text-chocLight">เลือกฤกษ์ดีในวันข้างขึ้นเพื่อเริ่มต้นเปิดใช้กระเป๋าใบใหม่</p>
+                    </div>
+                    <div class="bg-ivory rounded-2xl p-5 border border-sand">
+                        <div class="w-8 h-8 rounded-full gold-gradient text-choc font-display font-bold flex items-center justify-center mb-3">2</div>
+                        <h3 class="font-display font-bold text-choc mb-1">เตรียมบ้านของเงิน</h3>
+                        <p class="text-sm text-chocLight">ใส่ธนบัตร 1,000 บาท ไว้ในช่องซ่อนเงินเพื่อเป็นเงินขวัญถุง</p>
+                    </div>
+                    <div class="bg-ivory rounded-2xl p-5 border border-sand">
+                        <div class="w-8 h-8 rounded-full gold-gradient text-choc font-display font-bold flex items-center justify-center mb-3">3</div>
+                        <h3 class="font-display font-bold text-choc mb-1">ตั้งคำขอให้ชัด</h3>
+                        <p class="text-sm text-chocLight">ระบุสกุลเงิน ชนิด จำนวน และเวลา เช่น “ขอเก็บธนบัตรไทยใบละ 1,000 บาท ให้ได้ 10 ใบ ภายในสามเดือน”</p>
+                    </div>
+                    <div class="bg-ivory rounded-2xl p-5 border border-sand">
+                        <div class="w-8 h-8 rounded-full gold-gradient text-choc font-display font-bold flex items-center justify-center mb-3">4</div>
+                        <h3 class="font-display font-bold text-choc mb-1">กล่าวคาถา & เก็บใต้หมอน</h3>
+                        <p class="text-sm text-chocLight">กล่าวคาถาเปิดกระเป๋า แล้ววางกระเป๋าไว้ใต้หมอนหนึ่งคืน</p>
+                    </div>
+                </div>
+
+                <!-- Mantra Card with Copy Button -->
+                <div class="luxury-gradient rounded-2xl p-6 text-center text-ivory relative overflow-hidden">
+                    <span class="inline-block px-3 py-1 rounded-full bg-gold/20 text-goldLight text-xs font-semibold mb-3">คาถาเปิดกระเป๋ามีมนตร์</span>
+                    <p id="mantraText" class="font-display text-xl sm:text-2xl font-bold text-goldLight tracking-wide mb-4">
+                        “พุทธังนามาเงิน ธัมมังนามาทอง สังฆังนามาของ เอหิมะมะ”
+                    </p>
+                    <button onclick="copyMantra()" class="px-5 py-2 rounded-xl gold-gradient text-choc font-semibold text-sm shadow-md hover:opacity-90 transition">
+                        คัดลอกคาถา
+                    </button>
+                    <div id="copyFeedback" class="text-xs text-goldLight mt-2 h-4 opacity-0 transition-opacity">คัดลอกคาถาเรียบร้อยแล้วค่ะ</div>
+                </div>
+            </div>
+
+            <!-- Meaning of Numbers 1-9 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-sand">
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-choc mb-4">
+                    ความหมายของตัวเลข 1–9
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5" id="numbersGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-choc text-sand/80 text-center py-5 px-4 text-xs border-t border-gold/30 mt-8">
+        <p class="font-display text-goldLight font-semibold mb-1">MEEMON Live Playbook พ.ศ. 2570 / 2027</p>
+        <p>@meemon462 • บึงกาฬ • “เฮงเฮง ปังปัง สตางค์ล้นกระเป๋า”</p>
+    </footer>
+
+    <script>
+        // --- 1. TAB NAVIGATION ---
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.getAttribute('data-tab');
+                tabButtons.forEach(b => {
+                    b.classList.remove('tab-active');
+                    b.classList.add('bg-chocLight/60', 'text-ivory');
+                });
+                btn.classList.add('tab-active');
+                btn.classList.remove('bg-chocLight/60');
+
+                tabPanels.forEach(p => p.classList.add('hidden'));
+                document.getElementById(`tab-${target}`).classList.remove('hidden');
+            });
+        });
+
+        // --- 2. COLOR MAP HELPER ---
+        const colorHexMap = {
+            'ฟ้า': '#5DADE2',
+            'ทอง': '#D4AF37',
+            'ขาว': '#FFFFFF',
+            'เหลือง': '#F4D03F',
+            'เขียว': '#27AE60',
+            'ส้ม': '#E67E22',
+            'ชมพู': '#F1948A',
+            'ดำ': '#1C1C1C',
+            'เทา': '#7F8C8D',
+            'แดง': '#C0392B',
+            'ม่วง': '#8E44AD',
+            'น้ำเงิน': '#1F618D',
+            'น้ำตาล': '#6E472B'
+        };
+
+        function renderColorBadges(colors) {
+            return colors.map(c => `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-sand text-sm font-medium text-choc shadow-sm">
+                    <span class="color-dot" style="background-color: ${colorHexMap[c] || '#ccc'};"></span>
+                    ${c}
+                </span>
+            `).join('');
+        }
+
+        // --- 3. LUCKY COLORS 2570 DATA ---
+        const luckyDays = [
+            {
+                id: 'sun', name: 'วันอาทิตย์', nums: '1 · 2 · 4 · 5 · 9',
+                wealth: ['ฟ้า', 'ทอง', 'ขาว', 'เหลือง', 'เขียว', 'ส้ม'],
+                saving: ['ฟ้า', 'ทอง', 'ขาว', 'เหลือง', 'เขียว', 'ชมพู'],
+                metta: ['ดำ', 'เทา']
+            },
+            {
+                id: 'mon', name: 'วันจันทร์', nums: '3 · 5 · 6 · 7 · 0',
+                wealth: ['ทอง', 'ส้ม', 'ฟ้า', 'ชมพู', 'แดง'],
+                saving: ['ทอง', 'ส้ม', 'ฟ้า', 'ชมพู', 'ม่วง', 'น้ำเงิน'],
+                metta: ['ฟ้า', 'ทอง', 'ขาว', 'เหลือง', 'ชมพู', 'แดง'],
+                extraNote: 'แถวเสริมเมตตา/อุปถัมภ์: ทอง, ส้ม, ฟ้า, ม่วง, น้ำเงิน, ขาว, เหลือง'
+            },
+            {
+                id: 'tue', name: 'วันอังคาร', nums: '5 · 6 · 8 · 9 · 0',
+                wealth: ['ชมพู', 'ฟ้า', 'ทอง', 'ม่วง', 'น้ำเงิน', 'ขาว', 'เหลือง'],
+                saving: ['ชมพู', 'ฟ้า', 'ทอง', 'ม่วง', 'น้ำเงิน', 'แดง', 'ดำ', 'เทา'],
+                metta: ['ชมพู', 'ขาว', 'เหลือง', 'เขียว', 'ส้ม']
+            },
+            {
+                id: 'wed-day', name: 'พุธกลางวัน', nums: '1 · 3 · 6 · 9 · 0',
+                wealth: ['ขาว', 'เหลือง', 'ชมพู', 'ม่วง', 'น้ำเงิน'],
+                saving: ['ขาว', 'เหลือง', 'แดง', 'ทอง', 'ฟ้า', 'ส้ม'],
+                metta: ['ชมพู', 'ม่วง', 'น้ำเงิน', 'แดง', 'ทอง', 'ฟ้า']
+            },
+            {
+                id: 'wed-night', name: 'พุธกลางคืน', nums: '1 · 3 · 6 · 9 · 0',
+                wealth: ['ขาว', 'เหลือง', 'ชมพู', 'ม่วง', 'น้ำเงิน'],
+                saving: ['ขาว', 'เหลือง', 'แดง', 'ทอง', 'ฟ้า', 'ส้ม'],
+                metta: ['ชมพู', 'ม่วง', 'น้ำเงิน', 'แดง', 'ทอง', 'ฟ้า']
+            },
+            {
+                id: 'thu', name: 'วันพฤหัสบดี', nums: '2 · 4 · 5 · 7 · 9',
+                wealth: ['ทอง', 'ฟ้า', 'เขียว', 'ส้ม', 'แดง'],
+                saving: ['ทอง', 'ฟ้า', 'ชมพู', 'ขาว', 'เหลือง', 'ดำ', 'เทา'],
+                metta: ['เขียว', 'ส้ม', 'ชมพู', 'ม่วง', 'น้ำเงิน']
+            },
+            {
+                id: 'fri', name: 'วันศุกร์', nums: '1 · 4 · 7 · 9 · 0',
+                wealth: ['ทอง', 'ขาว', 'เหลือง', 'แดง', 'ส้ม', 'เขียว'],
+                saving: ['ม่วง', 'น้ำเงิน', 'เขียว', 'ขาว', 'เหลือง', 'ชมพู', 'แดง', 'ดำ', 'เทา'],
+                metta: ['แดง', 'ม่วง', 'น้ำเงิน', 'เหลือง', 'ทอง', 'ส้ม', 'ฟ้า']
+            },
+            {
+                id: 'sat', name: 'วันเสาร์', nums: '2 · 6 · 7 · 8 · 0',
+                wealth: ['ทอง', 'ขาว', 'เหลือง', 'ม่วง', 'น้ำเงิน', 'เขียว', 'ฟ้า'],
+                saving: ['ทอง', 'ส้ม', 'ฟ้า', 'ชมพู', 'ดำ', 'เทา', 'ขาว', 'เหลือง', 'ม่วง', 'น้ำเงิน'],
+                metta: ['ฟ้า']
+            }
+        ];
+
+        const dayButtonsContainer = document.getElementById('dayButtons');
+        const dayDetailCard = document.getElementById('dayDetailCard');
+
+        function renderDayButtons(activeId) {
+            dayButtonsContainer.innerHTML = luckyDays.map(d => `
+                <button onclick="selectDay('${d.id}')" class="px-3 py-2.5 rounded-xl text-sm font-semibold transition border ${d.id === activeId ? 'gold-gradient text-choc border-goldDark shadow-md' : 'bg-cream text-chocLight border-sand hover:bg-sand/70'}">
+                    ${d.name}
+                </button>
+            `).join('');
+        }
+
+        function selectDay(id) {
+            const d = luckyDays.find(x => x.id === id);
+            renderDayButtons(id);
+            dayDetailCard.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5 pb-4 border-b border-sand">
+                    <h3 class="font-display text-2xl font-bold text-choc">${d.name}</h3>
+                    <span class="px-4 py-1.5 rounded-full bg-choc text-goldLight text-sm font-bold tracking-wider">
+                        เลขประจำวัน: ${d.nums}
+                    </span>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="text-sm font-bold text-goldDark mb-2">💰 ด้านโชคลาภ</h4>
+                        <div class="flex flex-wrap gap-2">${renderColorBadges(d.wealth)}</div>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-goldDark mb-2">🏦 ด้านการงาน / เงินเก็บ</h4>
+                        <div class="flex flex-wrap gap-2">${renderColorBadges(d.saving)}</div>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-goldDark mb-2">🤝 ด้านเมตตา / อุปถัมภ์</h4>
+                        <div class="flex flex-wrap gap-2">${renderColorBadges(d.metta)}</div>
+                        ${d.extraNote ? `<p class="text-xs text-chocLight mt-2 bg-cream px-3 py-1.5 rounded-lg inline-block">${d.extraNote}</p>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+        selectDay('sun');
+
+        // --- 4. KAEBON COLLECTION DATA ---
+        const kaebonItems = [
+            // ใบกลาง 13 ชุดสี
+            { type: 'mid', size: 'ใบกลาง', name: 'เขียวคาดฟ้า พื้นเหลือง', code: '462', meaning: 'ลูกรักเทวดา สำเร็จทุกทาง' },
+            { type: 'mid', size: 'ใบกลาง', name: 'เขียวคาดทอง พื้นขาว', code: '462', meaning: 'ลูกรักเทวดา วาจาสิทธิ์' },
+            { type: 'mid', size: 'ใบกลาง', name: 'ม่วงคาดทอง พื้นเขียว', code: '147', meaning: 'ทรัพย์ก้อนใหญ่ อสังหาฯ นายหน้า' },
+            { type: 'mid', size: 'ใบกลาง', name: 'เขียวคาดทอง พื้นม่วง', code: '147', meaning: 'พูดแล้วคนอยากฟัง เสนอแล้วคนอยากได้' },
+            { type: 'mid', size: 'ใบกลาง', name: 'ม่วงคาดดำ พื้นส้ม', code: '789', meaning: 'ปลดภาระ มีเงินก้อน' },
+            { type: 'mid', size: 'ใบกลาง', name: 'ดำคาดส้ม พื้นม่วง', code: '789', meaning: 'ธุรกิจก้าวหน้า เปิดประตูการเงิน' },
+            { type: 'mid', size: 'ใบกลาง', name: 'ชมพูคาดทอง พื้นขาว', code: '123', meaning: 'เสน่ห์แรง ผู้ใหญ่รัก คนรักเอ็นดู' },
+            { type: 'mid', size: 'ใบกลาง', name: 'ฟ้าคาดแดง พื้นดำ', code: '168', meaning: 'เปิดทรัพย์รอบทิศ เงินเข้าหลายทาง' },
+            { type: 'mid', size: 'ใบกลาง', name: 'แดงคาดทอง พื้นดำ', code: '168', meaning: 'ข่าวดีวิ่งเข้าหา รับทรัพย์ไม่ทันตั้งตัว' },
+            { type: 'mid', size: 'ใบกลาง', name: 'เทาคาดทอง พื้นแดง', code: '168', meaning: 'ชุบชีวิต ตั้งหลักใหม่' },
+            { type: 'mid', size: 'ใบกลาง', name: 'ดำคาดทอง พื้นแดง', code: '168', meaning: 'โชคใหญ่ ลาภล้น' },
+            { type: 'mid', size: 'ใบกลาง', name: 'น้ำตาลคาดทอง พื้นม่วง', code: '178', meaning: 'เงินเข้า เก็บอยู่' },
+            { type: 'mid', size: 'ใบกลาง', name: 'น้ำตาลคาดแดง พื้นทอง', code: '168', meaning: 'เสน่ห์ที่ลงตัว สำเร็จ สมปรารถนา' },
+            // ใบยาว 10 ชุดสี
+            { type: 'long', size: 'ใบยาว', name: 'เหลืองคาดเขียว', code: '462', meaning: 'ลูกรักเทวดา สำเร็จทุกทาง' },
+            { type: 'long', size: 'ใบยาว', name: 'ขาวคาดเขียว', code: '462', meaning: 'ลูกรักสิ่งศักดิ์สิทธิ์ ใครเห็นก็เอ็นดู' },
+            { type: 'long', size: 'ใบยาว', name: 'เขียวคาดทอง', code: '147', meaning: 'ออร่าจับ พูดเป็นเงิน' },
+            { type: 'long', size: 'ใบยาว', name: 'ม่วงคาดดำ', code: '789', meaning: 'ชื่อดัง งานรุม ชื่อเสียงนำพาทรัพย์' },
+            { type: 'long', size: 'ใบยาว', name: 'ส้มคาดดำ', code: '789', meaning: 'ปลดภาระ มีเงินก้อน' },
+            { type: 'long', size: 'ใบยาว', name: 'ชมพูคาดทอง', code: '123', meaning: 'เมตตา เสน่ห์รุนแรง' },
+            { type: 'long', size: 'ใบยาว', name: 'ฟ้าคาดแดง', code: '168', meaning: 'เปิดทรัพย์รอบทิศ เงินเข้าหลายทาง' },
+            { type: 'long', size: 'ใบยาว', name: 'แดงคาดทอง', code: '168', meaning: 'ตั้งหลักใหม่ รวยทางเดียว' },
+            { type: 'long', size: 'ใบยาว', name: 'น้ำตาลคาดทอง', code: '178', meaning: 'เงินเข้า เก็บอยู่ ปลดหนี้' },
+            { type: 'long', size: 'ใบยาว', name: 'ทองคาดแดง', code: '168', meaning: 'สมปรารถนา สำเร็จทุกเรื่อง' }
+        ];
+
+        let currentKaebonFilter = 'all';
+
+        function renderKaebon() {
+            const q = document.getElementById('kaebonSearch').value.toLowerCase().trim();
+            const filtered = kaebonItems.filter(item => {
+                const matchType = currentKaebonFilter === 'all' || item.type === currentKaebonFilter;
+                const matchQuery = !q || item.name.toLowerCase().includes(q) || item.code.includes(q) || item.meaning.toLowerCase().includes(q);
+                return matchType && matchQuery;
+            });
+
+            document.getElementById('kaebonGrid').innerHTML = filtered.map(item => `
+                <div class="bg-ivory rounded-2xl p-4 border border-sand hover:border-gold transition">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${item.type === 'mid' ? 'bg-choc text-goldLight' : 'bg-gold/25 text-goldDark'}">
+                            แก้บน ${item.size}
+                        </span>
+                        <span class="text-sm font-display font-bold text-goldDark">เลข ${item.code}</span>
+                    </div>
+                    <h4 class="font-display font-bold text-choc text-base">${item.name}</h4>
+                    <p class="text-sm text-chocLight mt-1">${item.meaning}</p>
+                </div>
+            `).join('') || `<p class="col-span-full text-center text-sm text-chocLight py-8">ไม่พบชุดสีที่ค้นหา</p>`;
+        }
+
+        function filterKaebon(type) {
+            currentKaebonFilter = type;
+            document.querySelectorAll('.kaebon-filter').forEach(btn => {
+                btn.classList.remove('bg-choc', 'text-goldLight');
+                btn.classList.add('bg-cream', 'text-choc');
+            });
+            event.target.classList.add('bg-choc', 'text-goldLight');
+            event.target.classList.remove('bg-cream', 'text-choc');
+            renderKaebon();
+        }
+
+        document.getElementById('kaebonSearch').addEventListener('input', renderKaebon);
+        renderKaebon();
+
+        // --- 5. BAG CATALOG DATA ---
+        const catalogCategories = [
+            'ทั้งหมด', 'ลายสานหนังแกะ', 'ใบยาว 3 ซิป', 'กระเป๋าสตางค์ใบสั้น',
+            'กระเป๋าสตางค์ใบกลาง', 'กระเป๋าสตางค์ใบยาว', 'ครบรอบ 9 ปี',
+            'การ์ดโฮลเดอร์ & หน้าสัตว์', 'กระเป๋าผ้า คาดอก & โปร'
+        ];
+
+        const catalogItems = [
+            { cat: 'ลายสานหนังแกะ', name: 'ลายสานหนังแกะ ใบสั้น', desc: 'หนังแกะตัดแถบสานไขว้ สัมผัสนุ่มพรีเมียม' },
+            { cat: 'ลายสานหนังแกะ', name: 'ลายสานหนังแกะ ใบยาว', desc: 'เปิดกางแบบหนังสือ ตราดวงตาสามเหลี่ยมมุมล่างขวา' },
+            { cat: 'ลายสานหนังแกะ', name: 'ลายสานหนังแกะ คลัช', desc: 'ขนาดประมาณ A5 ซิปด้านบนพร้อมสายคล้องข้อมือ' },
+            { cat: 'ใบยาว 3 ซิป', name: 'ใบยาว 3 ซิป', desc: 'ซิป 3 ตำแหน่ง แยกธนบัตร บัตร และของชิ้นเล็กได้เป็นระเบียบ' },
+            { cat: 'กระเป๋าสตางค์ใบสั้น', name: 'ดวงตาทิเบต ไซส์มินิ', desc: 'ใบสั้นพกพาง่าย พร้อมดีไซน์สายคาดและดวงตาทิเบต' },
+            { cat: 'กระเป๋าสตางค์ใบสั้น', name: 'ซิปรอบกระดุม ใบสั้น', desc: 'บุหนังแท้ มีช่องซิปแยกด้านใน' },
+            { cat: 'กระเป๋าสตางค์ใบสั้น', name: 'รุ่นวาฟเฟิล ใบสั้น', desc: 'เดินด้ายลายตารางข้าวหลามตัดสุดคลาสสิก' },
+            { cat: 'กระเป๋าสตางค์ใบสั้น', name: 'GEN AUDI', desc: 'ใบสั้นดีไซน์ซิปด้านข้าง' },
+            { cat: 'กระเป๋าสตางค์ใบสั้น', name: 'GEN CLASS', desc: 'ใบสั้นหน้าเรียบหรู ซิปด้านหลัง' },
+            { cat: 'กระเป๋าสตางค์ใบกลาง', name: 'ดวงตาทิเบต ใบกลาง', desc: 'ไซส์กลางพอดีมือ โดดเด่นด้วยตราดวงตาทิเบต' },
+            { cat: 'กระเป๋าสตางค์ใบกลาง', name: 'ใบกลางหนังแท้มีสายคาด', desc: 'หนังแท้สัมผัสนุ่มพร้อมสายคาดเก็บทรงสวย' },
+            { cat: 'กระเป๋าสตางค์ใบกลาง', name: 'ใบกลางซิปแอล วีแกน (PU)', desc: 'หนังวีแกน (PU) ทรงซิปตัว L หยิบใช้งานสะดวก' },
+            { cat: 'กระเป๋าสตางค์ใบยาว', name: 'ใบยาวฝาพับกระดุม (หนังแท้)', desc: 'หนังแท้ทรงคลาสสิก ฝาพับกระดุม' },
+            { cat: 'กระเป๋าสตางค์ใบยาว', name: 'ดวงตาทิเบต ใบยาว', desc: 'ทรงยาวใส่ธนบัตรไม่พับ พร้อมตราดวงตาทิเบต' },
+            { cat: 'กระเป๋าสตางค์ใบยาว', name: 'โตโกฝาพับ (หนังวีแกน PU)', desc: 'ผิวลายเม็ด กระดุมโลหะกลางฝาพับ' },
+            { cat: 'กระเป๋าสตางค์ใบยาว', name: 'ใบยาวซิปแอล หนังแท้', desc: 'จุดสังเกต: อะไหล่/ชุดซิปเหล็กเป็นสีทอง' },
+            { cat: 'กระเป๋าสตางค์ใบยาว', name: 'ใบยาวซิปแอล วีแกน (PU)', desc: 'จุดสังเกต: อะไหล่/ชุดซิปเหล็กเป็นสีเงิน พร้อมสายคล้องมือ' },
+            { cat: 'กระเป๋าสตางค์ใบยาว', name: 'ใบยาวมีช่องซ่อนเงิน', desc: 'ซิปบน ตราดวงตามุมซ้ายบน ออกแบบมาเพื่อเก็บเงินขวัญถุง' },
+            { cat: 'ครบรอบ 9 ปี', name: 'รุ่นลิมิเต็ด ไซส์ใบกลาง', desc: 'สีเหลืองคาดน้ำตาล ฉลองครบรอบ 9 ปีมีมนตร์' },
+            { cat: 'ครบรอบ 9 ปี', name: 'ใบยาวสะพายข้าง ครบรอบ 9 ปี', desc: 'สีส้มอิฐคาดเขียว สายปรับระดับได้' },
+            { cat: 'การ์ดโฮลเดอร์ & หน้าสัตว์', name: 'การ์ดโฮลเดอร์ รุ่นใหม่', desc: 'มี 3 สี ดีไซน์ช่องเว้าโค้งหยิบบัตรง่าย' },
+            { cat: 'การ์ดโฮลเดอร์ & หน้าสัตว์', name: 'การ์ดโฮลเดอร์ รุ่นเดิม', desc: 'มี 7 สี ดีไซน์ช่องเฉียงซ้อนสองชั้น' },
+            { cat: 'การ์ดโฮลเดอร์ & หน้าสัตว์', name: 'การ์ดพ็อกเก็ต ลายจิ้งจอก', desc: 'น้องจิ้งจอก ตราดวงตากลางหน้าผาก' },
+            { cat: 'การ์ดโฮลเดอร์ & หน้าสัตว์', name: 'การ์ดพ็อกเก็ต ลายแพนด้า', desc: 'น้องแพนด้า ซิปโค้งด้านบนน่ารักพกง่าย' },
+            { cat: 'กระเป๋าผ้า คาดอก & โปร', name: 'กระเป๋าผ้าสองด้าน (ผ้าแคนวาส)', desc: 'ลายสามไพ • ราหูค้นทรัพย์ • บ่วงนาคบาศ' },
+            { cat: 'กระเป๋าผ้า คาดอก & โปร', name: 'คาดอกทรงสามเหลี่ยม / ทรงอานม้า', desc: 'ทรงสวยกระชับลำตัว สายสะพายคล่องตัว' },
+            { cat: 'กระเป๋าผ้า คาดอก & โปร', name: 'คาดอกทรงแบน (ผ้า)', desc: 'กันน้ำ กันเหงื่อ เหมาะสำหรับวันลุย ๆ' },
+            { cat: 'กระเป๋าผ้า คาดอก & โปร', name: 'โปร 1 ได้ถึง 7', desc: 'กระเป๋าผ้าแคนวาสใบหลัก + กระเป๋าผ้าพิมพ์ลายใบเล็ก + แผ่นรองฐาน + ตุ๊กตาสิงโตกลืนทรัพย์คละ 1 สี + พวงกุญแจสัตว์จีน + ถุงวาสนา + กำไลข้อมือจีน–ทิเบต' }
+        ];
+
+        let currentCatalogCat = 'ทั้งหมด';
+
+        function renderCatalogFilters() {
+            document.getElementById('catalogFilters').innerHTML = catalogCategories.map(c => `
+                <button onclick="setCatalogCat('${c}')" class="whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition border ${c === currentCatalogCat ? 'bg-choc text-goldLight border-choc' : 'bg-cream text-choc border-sand hover:bg-sand'}">
+                    ${c}
+                </button>
+            `).join('');
+        }
+
+        function setCatalogCat(cat) {
+            currentCatalogCat = cat;
+            renderCatalogFilters();
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const q = document.getElementById('catalogSearch').value.toLowerCase().trim();
+            const filtered = catalogItems.filter(item => {
+                const matchCat = currentCatalogCat === 'ทั้งหมด' || item.cat === currentCatalogCat;
+                const matchQ = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+
+            document.getElementById('catalogGrid').innerHTML = filtered.map(item => `
+                <div class="bg-ivory rounded-2xl p-4 border border-sand hover:border-gold transition">
+                    <span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gold/20 text-goldDark mb-2">${item.cat}</span>
+                    <h4 class="font-display font-bold text-choc text-base">${item.name}</h4>
+                    <p class="text-sm text-chocLight mt-1 leading-relaxed">${item.desc}</p>
+                </div>
+            `).join('') || `<p class="col-span-full text-center text-sm text-chocLight py-8">ไม่พบรุ่นกระเป๋าที่ค้นหา</p>`;
+        }
+
+        document.getElementById('catalogSearch').addEventListener('input', renderCatalog);
+        renderCatalogFilters();
+        renderCatalog();
+
+        // --- 6. NUMBERS 1-9 MEANING ---
+        const numberMeanings = [
+            { n: 1, text: 'ผู้นำ กล้าตัดสินใจ เริ่มสิ่งใหม่' },
+            { n: 2, text: 'เงินทอง ทรัพย์สิน โอกาสการเงิน' },
+            { n: 3, text: 'การทิ่มแทง ปะทะ ขัดแย้ง' },
+            { n: 4, text: 'การสื่อสาร เอกสาร เจรจา' },
+            { n: 5, text: 'ครู พระ ปัญญา' },
+            { n: 6, text: 'ทรัพย์สิน สิ่งของ' },
+            { n: 7, text: 'บริวาร ผู้คน แรงสนับสนุน ความมั่นคง' },
+            { n: 8, text: 'ราหู ความสุดขั้ว' },
+            { n: 9, text: 'เงินหมุนเวียน รับและจ่าย' }
+        ];
+
+        document.getElementById('numbersGrid').innerHTML = numberMeanings.map(item => `
+            <div class="flex items-center gap-3.5 bg-ivory p-4 rounded-2xl border border-sand">
+                <div class="w-11 h-11 rounded-xl bg-choc text-goldLight font-display text-xl font-bold flex items-center justify-center shrink-0">
+                    ${item.n}
+                </div>
+                <p class="text-sm font-medium text-choc">${item.text}</p>
+            </div>
+        `).join('');
+
+        // --- 7. COPY MANTRA ---
+        function copyMantra() {
+            const text = 'พุทธังนามาเงิน ธัมมังนามาทอง สังฆังนามาของ เอหิมะมะ';
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            const feedback = document.getElementById('copyFeedback');
+            feedback.classList.remove('opacity-0');
+            setTimeout(() => feedback.classList.add('opacity-0'), 2000);
+        }
+    </script>
+</body>
+</html>
